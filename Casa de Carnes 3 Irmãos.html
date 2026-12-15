@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa de Carnes 3 Irmãos</title>
+<meta name="claude:search" content="Site do açougue Casa de Carnes 3 Irmãos. Mostra os cortes de carne, horários de segunda a sábado, entrega a combinar, quatro números de WhatsApp para pedidos e o mapa. Visual de açougue com azulejo xadrez, lousa de giz e etiquetas de papel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--wine:#6B1423;--wine-d:#4A0D18;--bone:#F4F2EF;--card:#fff;--ink:#231B1B;--muted:#6C6262;--gold:#E0A526;--kraft:#D8B98A;--board:#26302B;--chalk:#F3F0E6;--line:#DDD6D0;--on-wine:#FBEFEA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wine:#8A1E31;--wine-d:#3A0A13;--bone:#171212;--card:#221A1A;--ink:#F2E9E5;--muted:#B5A8A3;--line:#3A2E2E;--kraft:#B99A6B;color-scheme:dark}}
+:root[data-theme="dark"]{--wine:#8A1E31;--wine-d:#3A0A13;--bone:#171212;--card:#221A1A;--ink:#F2E9E5;--muted:#B5A8A3;--line:#3A2E2E;--kraft:#B99A6B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 18px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.tiles{height:26px;background:repeating-conic-gradient(var(--wine) 0 25%,#fff 0 50%) 0 0/26px 26px}
+.btn{display:inline-block;padding:14px 24px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--gold);color:#2A1B00;border:2px solid var(--gold)}
+.btn.ghost{background:transparent;color:var(--on-wine);border-color:var(--on-wine)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{background:var(--wine);color:var(--on-wine);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;padding-top:44px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.8rem)}
+.hero .tag{font-size:1.8rem;color:var(--gold);margin:0 0 6px}
+.hero p.lead{font-size:1.2rem;max-width:32ch;margin:18px 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hooks{position:absolute;top:0;left:0;right:0;height:70px;pointer-events:none;opacity:.9}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);padding:6px 14px;border-radius:99px;font-weight:700;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}.open .dot{background:#4ADE80}.closed .dot{background:#F87171}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{max-width:300px;margin:0 auto}}
+.ticker{background:var(--gold);color:#2A1B00;overflow:hidden;white-space:nowrap;font-family:"Alfa Slab One",serif;padding:10px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:run 30s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:20px}}
+section{padding:60px 0}
+h2{font-size:clamp(1.7rem,5vw,2.5rem);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
+.board{background:var(--board);color:var(--chalk);border:12px solid #8B5E34;border-radius:8px;padding:28px 22px 34px;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.board h2{font-family:Caveat,cursive;font-weight:700;font-size:clamp(2.2rem,7vw,3.4rem);text-align:center;margin-bottom:4px}
+.board .sub{color:#C9C6BA;text-align:center;margin:0 auto 24px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 36px}
+.menu div{border-bottom:2px dashed rgba(243,240,230,.35);padding-bottom:12px}
+.menu h3{font-family:Caveat,cursive;font-size:1.9rem;color:var(--gold)}
+.menu p{margin:0;font-size:1.02rem}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px 18px;margin-top:34px}
+.tag-k{position:relative;background:var(--kraft);color:#2B1D0E;padding:34px 16px 18px;border-radius:4px 4px 10px 10px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.18);transform:rotate(var(--r,0deg))}
+.tag-k::before{content:"";position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bone);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.tag-k b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:1.15rem}
+.tag-k span{font-family:Caveat,cursive;font-weight:700;font-size:1.5rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.door{background:var(--card);border:3px solid var(--wine);border-radius:10px;padding:24px;position:relative}
+.door::before{content:"";position:absolute;inset:6px;border:1px dashed var(--line);border-radius:6px;pointer-events:none}
+.door h3{color:var(--wine);font-size:1.5rem;margin-bottom:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .door h3{color:#E9A3AE}}
+.hrs{list-style:none;margin:0;padding:0}.hrs li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hrs li:last-child{border:0}.hrs small{display:block;color:var(--muted)}
+.zap{background:var(--wine-d);color:var(--on-wine);position:relative}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:24px}
+.num{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:14px 16px;text-decoration:none;font-weight:700;font-size:1.15rem}
+.num svg{flex:none}
+.num:hover{background:rgba(255,255,255,.16)}
+.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.oc{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:8px;padding:20px}
+.oc .em{font-size:2.2rem;line-height:1}.oc h3{font-size:1.2rem;margin:8px 0 6px;color:var(--wine)}.oc p{margin:0;color:var(--muted);font-size:1rem}
+.band{background:var(--wine);color:var(--on-wine)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:720px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-weight:700;margin:0 0 14px}
+.calc input[type=range]{width:100%;accent-color:var(--gold)}
+.calc .big{font-family:"Alfa Slab One",serif;font-size:2.2rem;color:var(--gold)}
+.res{background:rgba(0,0,0,.25);border-radius:10px;padding:20px}
+.res ul{list-style:none;margin:10px 0 18px;padding:0}.res li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.3)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px 18px 62px;position:relative}
+.tip::before{content:attr(data-n);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--wine);color:var(--on-wine);display:grid;place-items:center;font-family:"Alfa Slab One",serif}
+.tip b{display:block}.tip span{color:var(--muted);font-size:1rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;font-size:1.1rem}details p{margin:10px 0 0;color:var(--muted)}
+footer{background:var(--wine);color:var(--on-wine);text-align:center;padding:26px 20px 34px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<div class="tiles"></div>
+<header class="hero">
+  <svg class="hooks" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#E0A526" stroke-width="3" fill="none"><path d="M120 0v30q0 14 14 14"/><path d="M320 0v26q0 14-14 14"/><path d="M700 0v30q0 14 14 14"/><path d="M880 0v26q0 14-14 14"/></g>
+    <g fill="#C0392B"><rect x="128" y="40" width="14" height="30" rx="7"/><rect x="292" y="36" width="14" height="30" rx="7"/><rect x="708" y="40" width="14" height="30" rx="7"/><rect x="852" y="36" width="14" height="30" rx="7"/></g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="tag hand">Açougue de confiança</p>
+      <h1>Casa de Carnes 3 Irmãos</h1>
+      <p class="lead">Carne boa para a mesa de todo dia e para o churrasco de fim de semana.</p>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">Veja nosso horário abaixo</span></div>
+      <div class="row">
+        <a class="btn" href="#zap">Pedir no WhatsApp</a>
+        <a class="btn ghost" href="#visita">Como chegar</a>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 320 300" role="img" aria-label="Desenho de um bife com osso e linguiças">
+      <circle cx="160" cy="150" r="140" fill="#FBEFEA" opacity=".1"/>
+      <path d="M70 150c-14-46 24-92 84-92 66 0 112 30 104 88-8 60-62 96-120 88-40-6-60-40-68-84z" fill="#C0392B" stroke="#4A0D18" stroke-width="6"/>
+      <path d="M92 150c-8-30 14-62 62-62 48 0 80 22 74 62-6 40-44 66-86 60-26-4-44-28-50-60z" fill="#E4685A"/>
+      <g stroke="#FBEFEA" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"><path d="M110 120q30-14 60 0"/><path d="M104 150q40-12 82 6"/><path d="M122 182q34 8 66-6"/><path d="M180 104q20 10 28 30"/></g>
+      <ellipse cx="148" cy="148" rx="24" ry="20" fill="#FBEFEA" stroke="#4A0D18" stroke-width="5"/><ellipse cx="148" cy="148" rx="9" ry="7" fill="#C9B08A"/>
+      <g transform="rotate(-28 240 230)"><rect x="196" y="214" width="96" height="30" rx="15" fill="#B5502E" stroke="#4A0D18" stroke-width="5"/><path d="M214 218v22M236 218v22M258 218v22" stroke="#4A0D18" stroke-width="3" opacity=".5"/></g>
+      <g transform="rotate(14 90 250)"><rect x="40" y="238" width="96" height="28" rx="14" fill="#B5502E" stroke="#4A0D18" stroke-width="5"/><path d="M58 242v20M80 242v20M102 242v20" stroke="#4A0D18" stroke-width="3" opacity=".5"/></g>
+      <g transform="rotate(35 262 70)"><rect x="236" y="30" width="16" height="70" rx="3" fill="#E0A526" stroke="#4A0D18" stroke-width="4"/><path d="M236 30h16l-4-24h-8z" fill="#D9DDE2" stroke="#4A0D18" stroke-width="4"/></g>
+    </svg>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><span>PICANHA ★ ALCATRA ★ COSTELA ★ LINGUIÇA ★ FRANGO ★ PERNIL ★ KIT CHURRASCO ★ ENTREGA A COMBINAR ★ PICANHA ★ ALCATRA ★ COSTELA ★ LINGUIÇA ★ FRANGO ★</span></div>
+
+<main>
+<section id="cortes">
+  <div class="wrap">
+    <div class="board">
+      <h2>Hoje no balcão</h2>
+      <p class="sub">Pergunte pelos preços e pela disponibilidade do dia no WhatsApp.</p>
+      <div class="menu">
+        <div><h3>Bovinos</h3><p>Picanha, alcatra, contrafilé, costela, patinho, acém e carne moída.</p></div>
+        <div><h3>Suínos</h3><p>Pernil, lombo, costelinha, bisteca e linguiça.</p></div>
+        <div><h3>Aves</h3><p>Frango inteiro, coxa, sobrecoxa, peito e asinha.</p></div>
+        <div><h3>Churrasco</h3><p>Kits para a quantidade de convidados, montados com você.</p></div>
+      </div>
+    </div>
+    <div class="tags">
+      <div class="tag-k" style="--r:-2deg"><b>Corte na hora</b><span>do seu jeito</span></div>
+      <div class="tag-k" style="--r:1.5deg"><b>Kit churrasco</b><span>peça o seu</span></div>
+      <div class="tag-k" style="--r:-1deg"><b>Entrega</b><span>a combinar</span></div>
+      <div class="tag-k" style="--r:2deg"><b>Encomendas</b><span>fale com a gente</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ocasioes" style="padding-top:0">
+  <div class="wrap">
+    <h2>Qual corte para cada ocasião?</h2>
+    <p class="sub">Não sabe o que levar? Conte para o nosso balcão o que você vai fazer e a gente indica.</p>
+    <div class="occ">
+      <div class="oc"><div class="em">🔥</div><h3>Churrasco</h3><p>Picanha, alcatra, costela, linguiça e frango na brasa.</p></div>
+      <div class="oc"><div class="em">🍳</div><h3>Bife do dia a dia</h3><p>Patinho, contrafilé e alcatra em bifes na espessura que você quiser.</p></div>
+      <div class="oc"><div class="em">🍲</div><h3>Panela e cozidos</h3><p>Acém, costela e músculo, que ficam macios no cozimento longo.</p></div>
+      <div class="oc"><div class="em">🥘</div><h3>Feijoada e festas</h3><p>Costelinha, linguiça e pernil para servir muita gente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calculadora">
+  <div class="wrap">
+    <h2>Calculadora de churrasco</h2>
+    <p style="margin:8px 0 26px;max-width:56ch">Diga quantas pessoas vão e veja uma sugestão de quanto comprar. É uma estimativa: ajuste conforme o apetite da turma.</p>
+    <div class="calc">
+      <div>
+        <label>Adultos: <span class="big" id="vA">10</span><input type="range" id="rA" min="0" max="60" value="10"></label>
+        <label>Crianças: <span class="big" id="vC">2</span><input type="range" id="rC" min="0" max="30" value="2"></label>
+      </div>
+      <div class="res">
+        <b>Sugestão de compra</b>
+        <ul id="lista"></ul>
+        <a class="btn" id="pedirKit" target="_blank" rel="noopener" href="#zap">Pedir esse kit no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dicas">
+  <div class="wrap">
+    <h2>Dicas do açougue</h2>
+    <p class="sub">Pequenos cuidados que fazem diferença no prato.</p>
+    <div class="tips">
+      <div class="tip" data-n="1"><b>Tire da geladeira antes</b><span>Deixe a carne uns 20 a 30 minutos fora antes de ir ao fogo, para cozinhar por igual.</span></div>
+      <div class="tip" data-n="2"><b>Sal na hora certa</b><span>Nos cortes de churrasco, salgue pouco antes de assar.</span></div>
+      <div class="tip" data-n="3"><b>Não fure a carne</b><span>Use pegador em vez de garfo, para os sucos ficarem dentro.</span></div>
+      <div class="tip" data-n="4"><b>Deixe descansar</b><span>Depois de assar, espere uns minutos antes de cortar.</span></div>
+      <div class="tip" data-n="5"><b>Corte contra as fibras</b><span>Fatiar no sentido contrário das fibras deixa a carne mais macia.</span></div>
+      <div class="tip" data-n="6"><b>Peça no balcão</b><span>Quer o bife mais fino, a peça inteira ou moída? É só pedir.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" style="padding-top:0">
+  <div class="wrap" style="max-width:760px">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">As dúvidas mais comuns dos clientes.</p>
+    <details><summary>Vocês entregam?</summary><p>Sim, em locais combinados. Chame no WhatsApp, diga onde você está e a gente combina valor e horário.</p></details>
+    <details><summary>Posso escolher como a carne é cortada?</summary><p>Pode. Peça a espessura do bife, a peça inteira, em cubos ou moída.</p></details>
+    <details><summary>Como peço um kit de churrasco?</summary><p>Use a calculadora acima ou chame no WhatsApp com o número de pessoas. A gente monta junto com você.</p></details>
+    <details><summary>Qual o horário de funcionamento?</summary><p>De segunda a sexta, das 8h30 às 17h (podendo ir até 17h30). No sábado, das 8h30 às 16h (podendo ir até 17h). Domingo fechado.</p></details>
+    <details><summary>Como sei os preços do dia?</summary><p>Os valores mudam, então o jeito mais rápido é perguntar por um dos nossos WhatsApps.</p></details>
+  </div>
+</section>
+
+<section id="visita" style="padding-top:0">
+  <div class="wrap">
+    <h2>Venha nos visitar</h2>
+    <p class="sub">Aberto de segunda a sábado.</p>
+    <div class="info">
+      <div class="door">
+        <h3>Horário</h3>
+        <ul class="hrs">
+          <li><span>Segunda a sexta</span><span><b>8h30</b> às <b>17h</b><small>pode ir até 17h30</small></span></li>
+          <li><span>Sábado</span><span><b>8h30</b> às <b>16h</b><small>pode ir até 17h</small></span></li>
+          <li><span>Domingo</span><span>Fechado</span></li>
+        </ul>
+      </div>
+      <div class="door">
+        <h3>Entrega</h3>
+        <p style="margin:0 0 16px">Entregamos em locais combinados com você. Chame no WhatsApp, diga onde está e a gente combina o valor e o horário.</p>
+        <a class="btn" style="background:var(--wine);border-color:var(--wine);color:var(--on-wine)" href="https://maps.app.goo.gl/mZ9mN5idtX7wgDWo8" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zap" id="zap">
+  <div class="wrap">
+    <h2>Faça seu pedido</h2>
+    <p style="margin:8px 0 0;max-width:52ch">Toque em um número para abrir o WhatsApp. Qualquer um deles atende.</p>
+    <div class="nums" id="nums"></div>
+  </div>
+</section>
+</main>
+
+<div class="tiles"></div>
+<footer>Casa de Carnes 3 Irmãos</footer>
+<a class="btn fab" href="#zap">WhatsApp</a>
+
+<script>
+// Números (DDD 33). Confira se estão corretos.
+var NUMEROS = [
+  {tel:"5533999133027", txt:"(33) 99913-3027"},
+  {tel:"5533990655922", txt:"(33) 99065-5922"},
+  {tel:"5533999886818", txt:"(33) 99988-6818"},
+  {tel:"5533998695906", txt:"(33) 99869-5906"}
+];
+var ico='<svg width="28" height="28" viewBox="0 0 24 24" fill="#4ADE80" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/><path d="M8.5 7.5c0 4 3.5 8 7.5 8l1.500-2-2.500-1.200-1 1c-1.300-.6-2.200-1.500-2.800-2.800l1-1-1.200-2.500z" fill="#26302B"/></svg>';
+document.getElementById("nums").innerHTML = NUMEROS.map(function(n){
+  return '<a class="num" target="_blank" rel="noopener" href="https://wa.me/'+n.tel+'?text='+encodeURIComponent("Olá! Gostaria de fazer um pedido.")+'">'+ico+n.txt+'</a>';
+}).join("");
+// Calculadora de churrasco
+function calc(){
+  var a=+document.getElementById('rA').value,c=+document.getElementById('rC').value;
+  document.getElementById('vA').textContent=a;document.getElementById('vC').textContent=c;
+  var t=a*0.4+c*0.2,f=function(x){return (Math.round(x*10)/10).toLocaleString('pt-BR')+' kg'};
+  var it=[['Carne bovina (picanha, alcatra, costela)',t*0.5],['Carne suína (pernil, costelinha)',t*0.2],['Frango',t*0.15],['Linguiça',t*0.15]];
+  document.getElementById('lista').innerHTML=it.map(function(i){return '<li><span>'+i[0]+'</span><b>'+f(i[1])+'</b></li>'}).join('')+'<li><span><b>Total</b></span><b>'+f(t)+'</b></li>';
+  var msg='Olá! Vou fazer um churrasco para '+a+' adultos e '+c+' crianças. Pode me ajudar a montar o kit? Sugestão: '+it.map(function(i){return f(i[1])+' de '+i[0].split(' (')[0].toLowerCase()}).join(', ')+'.';
+  document.getElementById('pedirKit').href='https://wa.me/'+NUMEROS[0].tel+'?text='+encodeURIComponent(msg);
+}
+['rA','rC'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+// Aberto agora (horário de Brasília)
+try{
+  var p=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  var g=function(t){return p.find(function(x){return x.type===t}).value};
+  var d=g("weekday").toLowerCase().slice(0,3), m=(+g("hour"))*60+(+g("minute"));
+  var fim = d==="sáb"||d==="sab" ? 16*60 : (d==="dom" ? 0 : 17*60);
+  var aberto = d!=="dom" && m>=510 && m<fim;
+  var s=document.getElementById("status"); s.className="status "+(aberto?"open":"closed");
+  document.getElementById("statusText").textContent = aberto ? "Aberto agora" : "Fechado agora";
+}catch(e){}
+</script>
+</body>
+</html>
